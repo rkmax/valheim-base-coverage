@@ -6,6 +6,7 @@
     <RootNamespace>BaseCoverage</RootNamespace>
     <Nullable>disable</Nullable>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <PathMap>$(MSBuildProjectDirectory)=/_/BaseCoverage</PathMap>
     <ValheimDir Condition="'$(ValheimDir)' == ''">$(HOME)/.local/share/Steam/steamapps/common/Valheim</ValheimDir>
     <ManagedDir>$(ValheimDir)/Valheim_Data/Managed</ManagedDir>
     <BepInExDir>$(ValheimDir)/BepInEx</BepInExDir>
