@@ -68,16 +68,16 @@ internal static class Coverage
             if (same < 0) hits.Add((s, v));
             else if (v > hits[same].v) hits[same] = (s, v);
         }
-        if (hits.Count == 0) return "Aquí pueden aparecer monstruos";
+        if (hits.Count == 0) return Lang.T("Monsters can spawn here", "Aquí pueden aparecer monstruos");
         covered = true;
         hits.Sort((a, b) => b.v.CompareTo(a.v));
-        var sb = new StringBuilder("Protegido por: ");
+        var sb = new StringBuilder(Lang.T("Protected by: ", "Protegido por: "));
         for (var i = 0; i < hits.Count && i < 2; i++)
         {
-            if (i > 0) sb.Append(" y ");
+            if (i > 0) sb.Append(Lang.T(" and ", " y "));
             sb.Append(hits[i].shape.Label).Append(" (").Append(Sources.Metres(hits[i].shape.Shown)).Append(')');
         }
-        if (hits.Count > 2) sb.Append(" +").Append(hits.Count - 2).Append(" más");
+        if (hits.Count > 2) sb.Append(" +").Append(hits.Count - 2).Append(Lang.T(" more", " más"));
         return sb.ToString();
     }
 
@@ -155,7 +155,8 @@ internal static class Hover
             if (d > best) continue;
             best = d;
             Workbench = s.Owner;
-            Text = "Mesa de trabajo · " + Sources.Metres(s.R) + " para construir y reparar";
+            Text = Sources.Localize(Sources.WorkbenchName) + " · " + Sources.Metres(s.R) +
+                   Lang.T(" to build and repair", " para construir y reparar");
             Accent = Style.RangeEdge;
         }
     }

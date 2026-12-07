@@ -6,13 +6,13 @@ See where monsters can't spawn in your base, and how far your workbenches let yo
 
 `F7` switches the layer:
 
-1. **Protección**: paints the ground where monsters can't spawn (blue).
-2. **Alcance**: outlines where your workbenches let you build and repair (yellow).
-3. **Apagado**: off.
+1. **Protection** (in Spanish: "Protección"): paints the ground where monsters can't spawn (blue).
+2. **Range** ("Alcance"): outlines where your workbenches let you build and repair (yellow).
+3. **Off** ("Apagado").
 
 The layer shows on the big map and on the ground around you (60 m). Unpainted ground next to your buildings is where monsters can still spawn.
 
-On the big map, hover a point to see which pieces protect it and their range, or "Aquí pueden aparecer monstruos" when nothing does. Hover a workbench to see its own range.
+On the big map, hover a point to see which pieces protect it and their range, or "Monsters can spawn here" ("Aquí pueden aparecer monstruos") when nothing does. Hover a workbench to see its own range.
 
 It only sees what the game has loaded near you, so far away parts of the map stay empty.
 

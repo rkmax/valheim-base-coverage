@@ -54,10 +54,13 @@ internal sealed class Hud : MonoBehaviour
         var cap = new Rect(r.x + Pad, r.y + 10f, keyW, 26f);
         GUI.Box(cap, GUIContent.none, _keycap);
         GUI.Label(cap, key, _keyText);
-        GUI.Label(new Rect(cap.xMax + 10f, cap.y, 200f, 26f), "cambia de capa", _hint);
+        GUI.Label(new Rect(cap.xMax + 10f, cap.y, 200f, 26f), Lang.T("switches layer", "cambia de capa"), _hint);
 
         var segW = (PanelW - 2f * Pad - 4f) / 3f;
-        string[] names = { "Protección", "Alcance", "Apagado" };
+        string[] names =
+        {
+            Lang.T("Protection", "Protección"), Lang.T("Range", "Alcance"), Lang.T("Off", "Apagado")
+        };
         for (var i = 0; i < 3; i++)
         {
             var seg = new Rect(r.x + Pad + i * (segW + 2f), r.y + 44f, segW, 27f);
@@ -70,19 +73,19 @@ internal sealed class Hud : MonoBehaviour
         if (layer == Layer.Proteccion)
         {
             Swatch(row1, Style.ProtectEdge, WithAlpha(Style.ProtectFill, 0.45f));
-            GUI.Label(Text(row1), "Protegido: no aparecen monstruos", _legend);
+            GUI.Label(Text(row1), Lang.T("Protected: monsters do not spawn", "Protegido: no aparecen monstruos"), _legend);
             Swatch(row2, new Color32(150, 150, 150, 255), new Color(0f, 0f, 0f, 0f));
-            GUI.Label(Text(row2), "Sin color: pueden aparecer monstruos", _legend);
+            GUI.Label(Text(row2), Lang.T("No color: monsters can spawn", "Sin color: pueden aparecer monstruos"), _legend);
         }
         else
         {
             Swatch(row1, Style.RangeEdge, WithAlpha(Style.RangeFill, 0.3f));
-            GUI.Label(Text(row1), "Alcance para construir y reparar", _legend);
+            GUI.Label(Text(row1), Lang.T("Range to build and repair", "Alcance para construir y reparar"), _legend);
             var old = GUI.color;
             GUI.color = Style.RangeEdge;
             GUI.DrawTexture(new Rect(row2.x + 1f, row2.y + (row2.height - 16f) / 2f, 16f, 16f), _diamond);
             GUI.color = old;
-            GUI.Label(Text(row2), "Mesa de trabajo", _legend);
+            GUI.Label(Text(row2), Sources.Localize(Sources.WorkbenchName), _legend);
         }
     }
 

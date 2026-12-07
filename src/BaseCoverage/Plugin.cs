@@ -38,7 +38,7 @@ public class Plugin : BaseUnityPlugin
     {
         Log = Logger;
         Key = Config.Bind("General", "Key", KeyCode.F7,
-            "Cycles the layer: Protección (ground where monsters cannot spawn) -> Alcance (workbench build range) -> Apagado.");
+            "Cycles the layer: Protection (ground where monsters cannot spawn) -> Range (workbench build range) -> Off.");
         RefreshSeconds = Config.Bind("General", "RefreshSeconds", 1.5f,
             new ConfigDescription("Seconds between recomputes while a layer is shown. Placed or removed pieces also recompute at once.",
                 new AcceptableValueRange<float>(0.5f, 10f)));
