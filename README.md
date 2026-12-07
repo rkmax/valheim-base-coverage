@@ -1,11 +1,39 @@
 # BaseCoverage
 
-A Valheim BepInEx mod. Shows on the large map, and on the ground around you, where monsters cannot spawn and where your workbenches let you build.
+See where monsters can't spawn in your base, and how far your workbenches let you build. No more guessing where that Greydwarf got in.
 
-F7 cycles the layer: Protección (ground where monsters cannot spawn), Alcance (workbench build range), Apagado. Hover a point on the large map to see what protects it. Config: `BepInEx/config/rkmax.BaseCoverage.cfg`.
+## How it works
 
-Client only, nothing to install on the server.
+`F7` switches the layer:
+
+1. **Protección**: paints the ground where monsters can't spawn (blue).
+2. **Alcance**: outlines where your workbenches let you build and repair (yellow).
+3. **Apagado**: off.
+
+The layer shows on the big map and on the ground around you (60 m). Unpainted ground next to your buildings is where monsters can still spawn.
+
+On the big map, hover a point to see which pieces protect it and their range, or "Aquí pueden aparecer monstruos" when nothing does. Hover a workbench to see its own range.
+
+It only sees what the game has loaded near you, so far away parts of the map stay empty.
+
+## Settings
+
+`BepInEx/config/rkmax.BaseCoverage.cfg`:
+
+- `Key` (F7): the key that switches the layer.
+- `[Ground] Enabled` (true): also paint the ground around you. `Radius` (60) is how far.
+- `[Ground] OnTop` (true): paint over buildings and plants so they don't hide it.
+
+## Install
+
+Only you need it, nothing on the server. Needs [BepInExPack Valheim](https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/). Put `BaseCoverage.dll` in `BepInEx/plugins`.
+
+## Build
+
+```sh
+dotnet build src/BaseCoverage -c Release -p:Deploy=true   # close the game first
+```
 
 ## Credits
 
-Original mod. Written from scratch against Valheim's own code; not based on or inspired by another mod.
+Original mod: made from scratch, not based on or inspired by any other mod.
