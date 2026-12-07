@@ -12,7 +12,7 @@ public class Plugin : BaseUnityPlugin
 {
     public const string Guid = "rkmax.BaseCoverage";
     public const string Name = "BaseCoverage";
-    public const string Version = "1.0.0";
+    public const string Version = "1.0.1";
 
     private const float SignatureInterval = 0.25f;
     private const float ConfigPollInterval = 2f;
@@ -53,7 +53,7 @@ public class Plugin : BaseUnityPlugin
             "Draw the ground layer over buildings and plants so they do not hide it. Off: it hides behind them.");
         PanelScale = Config.Bind("Map", "PanelScale", 1f,
             new ConfigDescription("Size of the panel and tooltip on the large map.", new AcceptableValueRange<float>(0.5f, 2.5f)));
-        SelfCheck = Config.Bind("Debug", "SelfCheck", true,
+        SelfCheck = Config.Bind("Debug", "SelfCheck", false,
             "Compare a few protected/open samples with the game's own test (EffectArea.IsPointInsideArea) and log mismatches.");
 
         RefreshSeconds.SettingChanged += (_, _) => _dirty = true;
@@ -64,7 +64,7 @@ public class Plugin : BaseUnityPlugin
         _configWrite = ConfigWriteTime();
 
         if (!Sources.Bound)
-            Log.LogError("CraftingStation.m_allStations not found in this game version; the Alcance layer stays empty.");
+            Log.LogError("CraftingStation.m_allStations not found in this game version; the Range layer stays empty.");
         _hud = gameObject.AddComponent<Hud>();
     }
 

@@ -3,11 +3,13 @@
 # Runs local only: the build needs Valheim's assemblies from your Steam install.
 # The version comes from Version in Plugin.cs and is copied into manifest.json.
 set -euo pipefail
+
+command -v zip >/dev/null || { echo "error: zip is required" >&2; exit 1; }
 cd "$(dirname "$0")/.."
 
 [[ -f package/thunderstore/icon.png ]] || { echo "error: package/thunderstore/icon.png is missing; add the icon before packaging" >&2; exit 1; }
 
-VERSION="$(grep -oP 'const string Version = "\K[^"]+' src/BaseCoverage/Plugin.cs)"
+VERSION="$(sed -n 's/.*const string Version = "\([^"]*\)".*/\1/p' src/BaseCoverage/Plugin.cs | head -1)"
 [[ -n "$VERSION" ]] || { echo "error: no Version in Plugin.cs" >&2; exit 1; }
 echo "Packaging BaseCoverage $VERSION"
 
