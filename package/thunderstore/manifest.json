@@ -1,0 +1,9 @@
+{
+  "name": "BaseCoverage",
+  "version_number": "0.1.0",
+  "website_url": "https://github.com/rkmax/valheim-base-coverage",
+  "description": "See where monsters can't spawn in your base, and how far your workbenches let you build. No more guessing where that Greydwarf got in.",
+  "dependencies": [
+    "denikson-BepInExPack_Valheim-5.4.2351"
+  ]
+}
